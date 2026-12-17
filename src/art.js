@@ -1,16 +1,10 @@
+import { CAT_FRAMES, CAT_PALETTE } from './cat.js';
+
 // Each character is one pixel. Sprites are drawn locally, with no asset downloads.
-const palette = {'.':null, o:'#263b3b', r:'#d85d3e', R:'#f28b50', s:'#ffcd8b', S:'#d49b69', b:'#426774', B:'#6b99a1', d:'#584333', y:'#ffe08c', Y:'#ffeaa3', w:'#fff4d4', g:'#6e9a47', G:'#a3bf62', k:'#385b37', t:'#976044', T:'#c98b57', a:'#e6b874', c:'#d8922f', C:'#f9ce55'};
+const palette = {'.':null, o:'#263b3b', r:'#d85d3e', R:'#f28b50', s:'#ffcd8b', S:'#d49b69', b:'#426774', B:'#6b99a1', d:'#584333', y:'#ffe08c', Y:'#ffeaa3', w:'#fff4d4', g:'#6e9a47', G:'#a3bf62', k:'#385b37', t:'#976044', T:'#c98b57', a:'#e6b874', c:'#d8922f', C:'#f9ce55', ...CAT_PALETTE};
 
 const sprites = {
-  hero0:[
-    '.....rrrrrr.....','....rrrrrrrr....','....dddssos.....','...dsdsssoss....','...dsddsssdss...','....dsssssdd....','.....sssss......','....rrbrrbrr....','...rrrbrrbrrr...','..srrrbbbbrrrs..','..sssbybbybsss..','...ssbbbbbbss...','.....bbbbbb.....','....bbb..bbb....','...dddd..dddd...','..ddddd..ddddd..',
-  ],
-  hero1:[
-    '.....rrrrrr.....','....rrrrrrrr....','....dddssos.....','...dsdsssoss....','...dsddsssdss...','....dsssssdd....','.....sssss......','....rrbrrbrr....','...rrrbrrbrrs...','...rrrbbbbsss...','...ssbybbyb.....','....sbbbbbb.....','....bbbbbbb.....','...bbb...bb.....','...ddd...dddd...','..dddd..........',
-  ],
-  heroJump:[
-    '.....rrrrrr...ss','....rrrrrrrr.sss','....dddssos..sss','...dsdsssoss.rr.','...dsddsssdssrr.','....dsssssddrrr.','.....sssss..rr..','...rrrbrrbrrr...','..rrrrbrrbrr....','..srrrbbbb......','..sssbybbyb.....','...ssbbbbbbb....','.....bbbbbbbb...','....bbbb..bdd...','...dddd...ddd...','..ddddd.........',
-  ],
+  ...CAT_FRAMES,
   goomba0:[
     '.....tttttt.....','....tTTTTTTt....','...tTTTTTTTTt...','..tTTTTTTTTTTt..','.tTTTTTTTTTTTTt.','.tTootTTTTooTTt.','tTTwooTTToowTTTt','tTTwooTTToowTTTt','tTTTTTTTTTTTTTTt','.ttTTTTTTTTTTtt.','...taaaaaaat....','...aaaaaaaaaa...','...aaaaaaaaaa...','..ooddaaaaddoo..','.ooddd....dddoo.','oooooo....oooooo',
   ],

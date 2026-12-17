@@ -1,6 +1,6 @@
-# Little Overworld
+# Super Cat — Little Overworld
 
-A Mario-like pixel platformer built with Phaser 4.3. All sprites and sounds are generated locally. No remote assets, accounts, or network requests during play.
+A pixel platformer starring a ginger cat, built with Phaser 4.3. The cat has pointed ears, whiskers, a curled tail, and separate idle, running, jumping, and falling poses. All sprites and sounds are generated locally. No remote assets, accounts, or network requests during play.
 
 **[Play on GitHub Pages](https://teslanika.github.io/super-cat-game-codex/)**
 

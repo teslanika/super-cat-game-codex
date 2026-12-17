@@ -45,7 +45,7 @@ function hud() {
 
 function overlay(mode) {
   const states={
-    start:['YOUR NEXT LITTLE ADVENTURE','Little<br><span>Overworld</span>','Follow the coins. Mind the Goombas.<br>There’s a mushroom with your name on it.','LET’S PLAY','or press Enter to start'],
+    start:['A SMALL CAT. A BIG LITTLE WORLD.','Super <span>Cat</span>','Curious paws. Shiny coins. Big jumps.<br>A little cat’s adventure in Little Overworld.','LET’S PLAY','or press Enter to start'],
     pause:['TAKE A BREATHER','A little<br><span>pause.</span>','Your adventure will be right here.','KEEP GOING','or press P / Esc to resume'],
     lost:['ANOTHER TRY?','The next<br><span>jump awaits.</span>',`You collected ${run.coins} coins. Every jump is practice.`,'TRY AGAIN','or press Enter to start again'],
     won:['WORLD 1—1 COMPLETE','A little<br><span>victory!</span>',`${run.coins} coins · ${String(run.score).padStart(6,'0')} points<br>The flag is yours. Fancy another adventure?`,'PLAY AGAIN','or press Enter to play again'],
@@ -73,7 +73,7 @@ class Overworld extends Phaser.Scene {
     this.coinsCollected=new Set();
     this.buildLevel();
     const startX=run.checkpoint?LEVEL.checkpoint+16:64;
-    this.player=this.physics.add.sprite(startX,LEVEL.floor-12,'hero0').setDepth(10);
+    this.player=this.physics.add.sprite(startX,LEVEL.floor-12,'catIdle0').setDepth(10);
     this.player.body.setSize(11,15).setOffset(3,1);
     this.player.setMaxVelocity(225,480).setDragX(1000);
     this.physics.world.setBounds(0,-64,LEVEL.width,448);
@@ -325,7 +325,11 @@ class Overworld extends Phaser.Scene {
     p.setAccelerationX(left&&!right?-1150:right&&!left?1150:0);
     if(left!==right)p.setFlipX(left);
     const frame=Math.floor(this.time.now/115)%2;
-    p.setTexture(!grounded?'heroJump':Math.abs(p.body.velocity.x)>15?'hero'+frame:'hero0');
+    const catRunFrame=Math.floor(this.time.now/(this.keys.SHIFT.isDown?75:110))%4;
+    const catIdleFrame=this.time.now%2800>2650?1:0;
+    p.setTexture(!grounded
+      ? (p.body.velocity.y<0?'catJump':'catFall')
+      : Math.abs(p.body.velocity.x)>15?`catRun${catRunFrame}`:`catIdle${catIdleFrame}`);
     this.invulnerable=Math.max(0,this.invulnerable-dt);
     p.setAlpha(this.invulnerable>0?(Math.floor(this.time.now/85)%2?.4:1):1);
     this.pickups.getChildren().forEach(c=>c.setScale(.7+.3*Math.abs(Math.cos(this.time.now/230+c.coinId)),1));

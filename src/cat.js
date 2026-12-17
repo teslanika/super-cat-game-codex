@@ -1,0 +1,47 @@
+// Original 16 × 16 ginger cat. Poses share their bounds and foot line.
+export const CAT_PALETTE = { f:'#df9549', h:'#ffd18a', p:'#edaaa0', q:'#4b7465', e:'#fff0cd' };
+
+const face = [
+  '....oo....oo....',
+  '....ofo..ofo....',
+  '....opffffpo....',
+  '...offffffffo...',
+  '...ofhfhfhffo...',
+  '...ofqffqfffo...',
+  '..owwffpffwwo...',
+];
+
+export const CAT_FRAMES = {
+  catIdle0:[...face,
+    '....ofeeefo.....','.oo..ooooo......','ofo.ooffffoo....','of.ooffhfffho...',
+    'of.offhfhfffo...','.ooofffffffoo...','...offfeeffo....','...ofeo..ofeo...','...ooo....ooo...',
+  ],
+  catIdle1:[...face.slice(0,5),'...ofoffofffo...',face[6],
+    '....ofeeefo.....','..oo.ooooo......','.ofoooffffoo....','.ofooffhfffho...',
+    '.o.offhfhfffo...','.ooofffffffoo...','...offfeeffo....','...ofeo..ofeo...','...ooo....ooo...',
+  ],
+  catRun0:[...face,
+    '....ofeeefo.....','oo...ooooo......','ofo.ooffffoo....','.ofooffhfffho...',
+    '..ooffhfhfffo...','...offfffffoo...','...offfeeffo....','....ofeeofeo....','....ooo.ooo.....',
+  ],
+  catRun1:[...face,
+    '....ofeeefo.....','.....ooooo......','.oo.ooffffoo....','offooffhfffho...',
+    '.oooffhfhfffo...','...offfffffoo...','..offfeeefffo...','..ofeo....ofeo..','..ooo......ooo..',
+  ],
+  catRun2:[...face,
+    '....ofeeefo.....','.....ooooo......','....ooffffoo....','.ooooffhfffho...',
+    'offoffhfhfffo...','.ooofffffffoo...','...offfeeffo....','.....ofeefeo....','.....oooooo.....',
+  ],
+  catRun3:[...face,
+    '....ofeeefo.....','.oo..ooooo......','offoooffffoo....','.ooooffhfffho...',
+    '...offhfhfffo...','...offfffffoo...','..offfeeefffo...','..ofeo....ofeo..','..ooo......ooo..',
+  ],
+  catJump:[...face,
+    '....ofeeefo.....','oo...ooooo..eeo.','ofo.ooffffoeefo.','.ofooffhfffffo..',
+    '..ooffhfhfffo...','...offfffffoo...','....offeeffo....','....oeo..oeo....','.....oo...oo....',
+  ],
+  catFall:[...face,
+    '.oo.ofeeefo.....','ofo..ooooo......','of..ooffffoo....','.ooooffhfffho...',
+    '...offhfhfffo...','..offfffffffo...','..ofeeeeeeffo...','.ofeo.....ofeo..','.ooo.......ooo..',
+  ],
+};
